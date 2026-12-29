@@ -14,7 +14,9 @@ Use JDK 21, Maven 3.9+, an empty local PostgreSQL database and a role with schem
 Employee edits require a new password and set the store-wide discount limit. Cashiers can request manager approval in the cart. No real payments are processed. Use disposable local credentials. The web panel uses session cookies and CSRF tokens. The CLI still accepts demo.txt commands.
 
 ## Verification limits
-The original tests.txt records the standalone run. Maven verify also passed all 19 unit tests. The panel was smoke-tested against local PostgreSQL 17. No automated database suite is included. Run `mvn clean verify` to generate `target/site/jacoco/index.html`. The 19-test run covered 115 of 229 Java lines and 122 of 301 branches, including 115 of 123 lines in Shop.java. Manual browser checks and JavaScript are outside this measurement. Keep the serialized snapshot in a trusted local database only. Refresh after a concurrent update.
+Run `mvn clean verify` to execute the tests and generate `target/site/jacoco/index.html`. All 27 tests passed (19 business rule tests, 3 command tests and 5 standalone MockMvc tests). JaCoCo measured 204 of 229 Java lines (89.1%) and 188 of 301 branches (62.5%). StoreController.java covered 69 of 70 lines and Shop.java covered 115 of 123.
+
+The MockMvc tests use a mocked repository and do not exercise PostgreSQL, the Spring Security filter chain or browser JavaScript. The panel was smoke-tested separately against local PostgreSQL 17. The original tests.txt records the earlier standalone run. Keep the serialized snapshot in a trusted local database only. Refresh after a concurrent update.
 
 ## Git
 The accompanying repository.bundle preserves the local branches and merges. Run git clone repository.bundle stock-history from the extracted package and git -C stock-history log --graph --oneline --all. No hosted remote or pull request was created.
