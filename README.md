@@ -17,6 +17,3 @@ Employee edits require a new password and set the store-wide discount limit. Cas
 Run `mvn clean verify` to execute the tests and generate `target/site/jacoco/index.html`. All 27 tests passed (19 business rule tests, 3 command tests and 5 standalone MockMvc tests). JaCoCo measured 204 of 229 Java lines (89.1%) and 188 of 301 branches (62.5%). StoreController.java covered 69 of 70 lines and Shop.java covered 115 of 123.
 
 The MockMvc tests use a mocked repository and do not exercise PostgreSQL, the Spring Security filter chain or browser JavaScript. The panel was smoke-tested separately against local PostgreSQL 17. The original tests.txt records the earlier standalone run. Keep the serialized snapshot in a trusted local database only. Refresh after a concurrent update.
-
-## Git
-The accompanying repository.bundle preserves the local branches and merges. Run git clone repository.bundle stock-history from the extracted package and git -C stock-history log --graph --oneline --all. No hosted remote or pull request was created.
