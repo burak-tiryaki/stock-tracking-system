@@ -1,0 +1,9 @@
+catalog|Paint|Interior|123|KG|3.5|false|200|20|5|true|true
+supplier|Factory|555
+move|R1|Paint|30|100|Factory|IN|
+find|123
+add|Paint|2.5|KG|10|0|
+complete|S1|CARD|true
+refund|B1|S1|0|1|KG|colour
+cancel|S1|mistake|true|true
+find|Paint

@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store desk</title><style>body{font:16px/1.6 system-ui;margin:5% auto;width:92%;max-width:850px;color:#15324b}input,button{box-sizing:border-box;padding:10px;width:100%;margin:6px 0}button{background:#155957;color:white}pre{overflow:auto;background:#eef5f6;padding:16px}</style>
+<h1>Stock and sales</h1><p th:text="${result}"></p>
+<form th:action="@{/}" method="post" autocomplete="off">
+<label>Employee<input required name="username"></label><label>Password<input required type="password" name="password"></label>
+<label>Command<input required name="command" type="password" placeholder="find|Paint"></label><button>Submit</button></form>
+<h2>Command reference</h2><pre>
+employee|user|newPassword|manager|active|limit
+catalog|name|category|barcode|unit|packSize|onlyPackages|price|vat|min|tintable|active
+supplier|name|phone
+move|request|product|baseQty|unitCost|supplier|IN / OUT / ADJUST|reason
+find|name or barcode
+add|product|qty|unit|discount|tintCost|customer
+approve|lineIndex|manager|password
+complete|saleId|CASH / CARD / BANK_TRANSFER|confirmed
+refund|request|saleId|lineIndex|qty|unit|reason
+cancel|saleId|reason|recovered|refunded
+report|YYYY-MM-DD|day / week / month
+</pre>Use true or false. Line numbers start at 0. Keep empty fields between separators.</html>
